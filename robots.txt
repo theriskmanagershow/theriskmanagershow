@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://theriskmanagershow.github.io/theriskmanagershow/sitemap.xml
+Sitemap: https://theriskmanagershow.com/sitemap.xml
