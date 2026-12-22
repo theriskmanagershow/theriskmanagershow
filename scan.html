@@ -18,6 +18,11 @@ input[type=text]{width:100%;padding:13px;font-size:17px;border:1px solid var(--l
 .btn{display:block;width:100%;background:var(--red);color:#fff;border:0;padding:16px;font:700 16px Arial;border-radius:3px;cursor:pointer;margin-top:20px}
 .btn:disabled{opacity:.5}.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
 #preview{width:100%;display:none;margin-top:14px;border:1px solid var(--line)}
+.camwrap{position:relative;display:none;margin-top:14px;background:#000;border:1px solid var(--line)}
+.camwrap.on{display:block}.camwrap video{width:100%;display:block;max-height:62vh;object-fit:cover}
+.camwrap .frame{position:absolute;inset:7% 6%;border:2px dashed rgba(255,255,255,.75);pointer-events:none}
+.camwrap .live{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font:700 11px Arial;letter-spacing:.14em;padding:5px 9px;text-transform:uppercase}
+.row{display:flex;gap:10px}.row .btn{flex:1}.btn.small{padding:12px;font-size:14px}
 .note{color:var(--mut);line-height:1.55}.err{color:var(--red);font-weight:700}
 .score{font-size:56px;font-weight:700;color:var(--navy)}.sev{font:700 11px Arial;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;color:#fff}
 .low{background:#5b8c5a}.medium{background:#c9a227}.high{background:#d96c27}.severe{background:var(--red)}
@@ -28,20 +33,30 @@ footer{color:var(--mut);font-size:14px;line-height:1.6;margin-top:28px}
 <main>
 <div class="kicker">Second set of eyes</div>
 <h1>Scan the area.<br><em>Spot the claim before it happens.</em></h1>
-<p class="note">Take or upload one photo. Risk Scan lists the hazards it can see, why each one matters, and the practical fix.</p>
+<p class="note">Point your camera at the area and scan the live view — <b>no photo is taken or saved</b>. One frame is sent for analysis only when you tap Scan. Or upload a photo instead. Risk Scan lists the hazards it can see, why each one matters, and the practical fix.</p>
 <div class="card">
 <label for="invite">Invite code</label><input id="invite" type="text" autocomplete="off" placeholder="Your beta invite code">
 <label>Area</label><div class="chips" id="areas"></div>
-<label for="photo">Photo</label>
+<label>Live camera scan — no photo saved</label>
+<button class="btn ghost" id="camStart" type="button">Start camera</button>
+<div class="camwrap" id="camWrap"><video id="cam" autoplay muted playsinline aria-label="Live camera view"></video><div class="frame"></div><div class="live">Live</div></div>
+<div class="row" id="camTools" style="display:none">
+<button class="btn ghost small" id="camFlip" type="button">Switch camera</button>
+<button class="btn ghost small" id="camTorch" type="button" style="display:none">Light on</button>
+<button class="btn ghost small" id="camStop" type="button">Stop camera</button>
+</div>
+<button class="btn" id="camGo" disabled>Scan live view</button>
+<p class="note">Pan slowly, frame the area inside the dashed box, hold steady, then tap Scan. Each scan uses one of your daily beta scans.</p>
+<label for="photo">Or upload a photo</label>
 <input id="photo" type="file" accept="image/*" capture="environment">
 <img id="preview" alt="Your photo, shrunk before sending">
 <label style="text-transform:none;letter-spacing:0;font-weight:400"><input type="checkbox" id="consent">
- I understand my photo is sent for AI analysis, is not stored by this site, and this is not a safety inspection. I won't upload people, documents, plates, or confidential areas.</label>
-<button class="btn" id="go" disabled>Scan this photo</button>
+ I understand one frame (live scan) or my photo (upload) is sent for AI analysis, is not stored by this site or saved to my device by this page, and this is not a safety inspection. I won't scan people, documents, plates, or confidential areas.</label>
+<button class="btn" id="go" disabled>Scan uploaded photo</button>
 <p id="msg" class="note" role="status"></p>
 </div>
 <div id="results"></div>
-<footer>Risk Scan is a second set of eyes, not a formal safety inspection, code-compliance review, or insurance determination. It only sees one photo — walk the area yourself. New episodes Tuesdays &amp; Thursdays at theriskmanagershow.com.</footer>
+<footer>Risk Scan is a second set of eyes, not a formal safety inspection, code-compliance review, or insurance determination. It only sees one frame at a time — walk the area yourself. New episodes Tuesdays &amp; Thursdays at theriskmanagershow.com.</footer>
 </main>
 <script>
 // Set after the Worker is deployed, e.g. "https://risk-scan.<account>.workers.dev"
@@ -51,24 +66,68 @@ let area = "warehouse", imageData = "";
 const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 AREAS.forEach(a => { const b = document.createElement("button"); b.textContent = a; if (a === area) b.className = "on";
   b.onclick = () => { area = a; [...$("areas").children].forEach(x => x.classList.toggle("on", x === b)); }; $("areas").append(b); });
-const ready = () => $("go").disabled = !(imageData && $("consent").checked && $("invite").value.trim());
+let stream = null, facing = "environment", torchOn = false, scanning = false;
+const ready = () => { const ok = $("consent").checked && $("invite").value.trim() && !scanning;
+  $("go").disabled = !(ok && imageData); $("camGo").disabled = !(ok && stream); };
 $("consent").onchange = ready; $("invite").oninput = ready;
+async function startCam() {
+  if (!navigator.mediaDevices?.getUserMedia) { $("msg").innerHTML = '<span class="err">Live camera is not supported in this browser — upload a photo instead.</span>'; return; }
+  stopCam();
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: false,
+      video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+    $("cam").srcObject = stream; await $("cam").play();
+    $("camWrap").classList.add("on"); $("camTools").style.display = "flex"; $("camStart").style.display = "none";
+    const track = stream.getVideoTracks()[0], caps = track.getCapabilities ? track.getCapabilities() : {};
+    $("camTorch").style.display = caps.torch ? "block" : "none"; torchOn = false; $("camTorch").textContent = "Light on";
+    $("msg").textContent = "Camera live. Nothing is recorded or saved — a frame is sent only when you tap Scan live view.";
+  } catch (e) {
+    stream = null;
+    $("msg").innerHTML = `<span class="err">${e.name === "NotAllowedError"
+      ? "Camera permission was denied. Allow camera access for this site in your browser settings, or upload a photo instead."
+      : "Could not start the camera (" + esc(e.name || "error") + "). Upload a photo instead."}</span>`;
+  }
+  ready();
+}
+function stopCam() {
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null; torchOn = false;
+  $("cam").srcObject = null; $("camWrap").classList.remove("on");
+  $("camTools").style.display = "none"; $("camStart").style.display = "block"; ready();
+}
+$("camStart").onclick = startCam;
+$("camStop").onclick = () => { stopCam(); $("msg").textContent = "Camera stopped."; };
+$("camFlip").onclick = () => { facing = facing === "environment" ? "user" : "environment"; startCam(); };
+$("camTorch").onclick = async () => { const track = stream?.getVideoTracks()[0]; if (!track) return;
+  try { torchOn = !torchOn; await track.applyConstraints({ advanced: [{ torch: torchOn }] });
+    $("camTorch").textContent = torchOn ? "Light off" : "Light on"; } catch { torchOn = false; } };
+addEventListener("pagehide", stopCam);
+document.addEventListener("visibilitychange", () => { if (document.hidden) stopCam(); });
+function grabFrame() {   // in-memory only: never shown as a photo, never saved to device or history
+  const v = $("cam"); if (!stream || !v.videoWidth) return "";
+  const s = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight));
+  const c = document.createElement("canvas");
+  c.width = Math.round(v.videoWidth * s); c.height = Math.round(v.videoHeight * s);
+  c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.85);
+}
 $("photo").onchange = () => { const f = $("photo").files[0]; if (!f) return;
   const img = new Image(); img.onload = () => { const s = Math.min(1, 1280 / Math.max(img.width, img.height));
     const c = document.createElement("canvas"); c.width = img.width * s; c.height = img.height * s;
     c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);       // re-encode strips EXIF/location
     imageData = c.toDataURL("image/jpeg", 0.85); $("preview").src = imageData; $("preview").style.display = "block"; ready(); };
   img.src = URL.createObjectURL(f); };
-$("go").onclick = async () => { $("go").disabled = true; $("msg").textContent = "Scanning…";
-  if (!WORKER_URL) { $("msg").innerHTML = '<span class="err">Beta backend not connected yet.</span>'; $("go").disabled = false; return; }
+async function runScan(data) {
+  if (!data || scanning) return;
+  scanning = true; ready(); $("msg").textContent = "Scanning… hold steady.";
   try { const r = await fetch(WORKER_URL + "/api/scan", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ invite: $("invite").value.trim(), area, image: imageData }) });
+      body: JSON.stringify({ invite: $("invite").value.trim(), area, image: data }) });
     const d = await r.json(); if (!r.ok) throw new Error(d.error || "Scan failed.");
     $("msg").textContent = "";
     $("results").innerHTML = `<div class="card"><div class="kicker">Risk score</div><div class="score">${d.score}<small style="font-size:20px;color:var(--mut)"> / 100 · ${esc(d.rating||"")}</small></div>
       <p>${esc(d.summary)}</p>${d.hazards.length ? d.hazards.map(h => `<div class="hz"><span class="sev ${esc(h.severity)}">${esc(h.severity)}</span>
       <h3>${esc(h.title)}</h3><p><b>Seen:</b> ${esc(h.evidence)}</p><p><b>Why it matters:</b> ${esc(h.why)}</p><p><b>Fix:</b> ${esc(h.fix)}</p></div>`).join("")
-      : "<p>No clear hazards spotted in this photo. That is not a clean bill of health — it only saw one angle.</p>"}
+      : "<p>No clear hazards spotted in this view. That is not a clean bill of health — it only saw one angle.</p>"}
       ${d.positives.length ? `<h3>Already done right</h3><ul>${d.positives.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
       <button class="btn ghost" id="copy">Copy report</button><p class="note">${esc(d.disclaimer)}</p></div>`;
     $("copy").onclick = () => navigator.clipboard.writeText(`Risk Scan (${d.area}) — score ${d.score}/100\n${d.summary}\n` +
@@ -76,6 +135,10 @@ $("go").onclick = async () => { $("go").disabled = true; $("msg").textContent = 
     const hist = JSON.parse(localStorage.getItem("riskScanHistory") || "[]");
     hist.unshift({ at: new Date().toISOString(), area: d.area, score: d.score, hazards: d.hazards.map(h => h.title) });
     localStorage.setItem("riskScanHistory", JSON.stringify(hist.slice(0, 20)));  // text only, never the photo
+    $("results").scrollIntoView({ behavior: "smooth" });
   } catch (e) { $("msg").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
-  $("go").disabled = false; };
+  scanning = false; ready();
+}
+$("go").onclick = () => runScan(imageData);
+$("camGo").onclick = () => runScan(grabFrame());
 </script></body></html>
