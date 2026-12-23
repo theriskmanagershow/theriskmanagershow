@@ -80,7 +80,7 @@ footer{color:var(--mut);font-size:14px;line-height:1.6;margin-top:28px}
 <script>
 // Set after the Worker is deployed, e.g. "https://risk-scan.<account>.workers.dev"
 const WORKER_URL = "https://risk-scan.theriskmanagershow.workers.dev";
-const AREAS = ["warehouse","construction","manufacturing","restaurant","kitchen","retail","office","medical","hotel","auto shop","workshop","garage","exterior","living area","other"];
+const AREAS = ["warehouse","construction","manufacturing","restaurant","kitchen","retail","office","medical","hotel","auto shop","workshop","garage","parking","vehicle/loading","job site","exterior","living area","other"];
 let area = "warehouse", imageData = "";
 const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 AREAS.forEach(a => { const b = document.createElement("button"); b.textContent = a; if (a === area) b.className = "on";
