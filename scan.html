@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Risk Scan (Beta) — The Risk Manager Show</title>
-<meta name="robots" content="noindex,nofollow">
+<title>Risk Scan App — Free Hazard Scan | The Risk Manager Show</title>
+<meta name="description" content="Free Risk Scan app: point your camera at a warehouse, kitchen, trailer or job site and spot hazards before they become claims. Download the app or scan right here — no code needed.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1f3a">
+<link rel="icon" type="image/png" sizes="192x192" href="risk-scan-icon-192.png">
+<link rel="apple-touch-icon" href="risk-scan-icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Risk Scan">
 <style>
 :root{--navy:#0b1f3a;--red:#c8102e;--paper:#f6f4ef;--ink:#17202b;--mut:#5b6673;--line:#ddd6c9}
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:var(--paper);color:var(--ink)}
@@ -31,24 +34,33 @@ footer{color:var(--mut);font-size:14px;line-height:1.6;margin-top:28px}
 .steps{margin:0;padding-left:22px;line-height:1.65}.steps li{margin:6px 0}.steps b{color:var(--navy)}
 .tip{background:#fbf7ec;border:1px solid var(--line);padding:12px 14px;margin-top:14px;line-height:1.55}
 #hint{font:700 14px Arial;color:var(--navy);margin-top:14px}
+.appbox{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.appbox img{width:96px;height:96px;border-radius:18px}.appbox .grow{flex:1;min-width:240px}.stars{font-size:22px;color:#c9a227;letter-spacing:2px}.review{border:1px solid var(--line);padding:14px;margin:10px 0}.review p{margin:6px 0;line-height:1.5}textarea,select{width:100%;padding:12px;font-size:16px;border:1px solid var(--line);font-family:inherit}
 .scoreguide{line-height:1.6}.scoreguide p{margin:10px 0}.scoreguide ul{margin:8px 0;padding-left:22px}.scoreguide li{margin:7px 0}
 .ranges{width:100%;border-collapse:collapse;margin:14px 0;font-size:16px}.ranges th,.ranges td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}.ranges th{font:700 12px Arial;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:#fbf7ec}.ranges td:first-child{font-weight:700;white-space:nowrap}
 </style></head><body>
-<header>The Risk Manager Show<small>Risk Scan · Invite-only beta</small></header>
+<header>The Risk Manager Show<small>Risk Scan · Free app</small></header>
 <main>
 <div class="kicker">Second set of eyes</div>
 <h1>Scan the area.<br><em>Spot the claim before it happens.</em></h1>
 <p class="note">Point your camera at the area and scan the live view — <b>no photo is taken or saved</b>. One frame is sent for analysis only when you tap Scan. Or upload a photo instead. Risk Scan lists the hazards it can see, why each one matters, and the practical fix.</p>
+<div class="card appbox">
+<img src="risk-scan-icon-512.png" alt="Risk Scan app icon">
+<div class="grow"><div class="kicker">Free app · No code needed</div>
+<h2 style="margin:6px 0">Download Risk Scan</h2>
+<p class="note" style="margin:0">Add it to your phone's home screen and scan from anywhere. <b>Scanning works right on this page too</b> — downloading is optional. Free limit: 3 scans a day per connection.</p>
+<p class="note" id="appStats" style="margin:8px 0 0"></p>
+<button class="btn" id="installBtn" type="button">⬇ Download the app</button>
+<p class="note" id="installHelp" style="margin:10px 0 0">Android/Chrome: tap Download and confirm Install. iPhone/Safari: tap Share, then “Add to Home Screen.”</p>
+</div></div>
 <div class="card">
 <div class="kicker">How to use it — about 30 seconds</div>
 <ol class="steps">
-<li><b>Enter your invite code</b> below (from James's text).</li>
 <li><b>Pick the area</b> you're scanning — warehouse, kitchen, trailer, and so on.</li>
 <li><b>Tick the consent box.</b> The Scan buttons stay grey until you do.</li>
 <li><b>Tap “Start camera”</b> and tap <b>Allow</b> when your phone asks. No photo is taken or saved.</li>
 <li><b>Point the camera at the area.</b> Step back so the whole area fits inside the dashed box. Good light helps.</li>
 <li><b>Hold steady and tap “Scan live view.”</b> Wait a few seconds — your score and hazard list appear below.</li>
-<li><b>Scan another angle</b> if you like: just pan the camera and tap Scan again. Each tap uses one of your 3 beta scans for the day.</li>
+<li><b>Scan another angle</b> if you like: just pan the camera and tap Scan again. Each tap uses one of your 3 free scans for the day.</li>
 </ol>
 <div class="tip"><b>Already have a photo?</b> Use “Choose from photos” below — that opens your gallery. “Take a photo” opens the camera. Then tick the consent box and tap “Scan uploaded photo.”<br>
 <b>Please don't scan</b> people, documents, license plates, or anything confidential.</div>
@@ -77,12 +89,11 @@ footer{color:var(--mut);font-size:14px;line-height:1.6;margin-top:28px}
 <div class="tip"><b>What one photo cannot do:</b> Risk Scan sees one angle, in one frame, at one moment. It cannot see behind, inside, or underneath things; read every small label; or smell, test, measure, or tell whether equipment actually works. Dark, blurry, or glaring photos can hide hazards, and the scan can miss or misread something. Scan other angles, walk the area yourself, and treat this as a second set of eyes — not a safety inspection, code-compliance review, or insurance decision.</div>
 </div>
 <div class="card">
-<label for="invite">Step 1 · Invite code</label><input id="invite" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Your beta invite code">
-<label>Step 2 · Area</label><div class="chips" id="areas"></div>
-<label>Step 3 · Consent</label>
+<label>Step 1 · Area</label><div class="chips" id="areas"></div>
+<label>Step 2 · Consent</label>
 <label style="text-transform:none;letter-spacing:0;font-weight:400;margin-top:0"><input type="checkbox" id="consent">
  I understand one frame (live scan) or my photo (upload) is sent for AI analysis, is not stored by this site or saved to my device by this page, and this is not a safety inspection. I won't scan people, documents, plates, or confidential areas.</label>
-<label>Step 4 · Live camera scan — no photo saved</label>
+<label>Step 3 · Live camera scan — no photo saved</label>
 <button class="btn ghost" id="camStart" type="button">Start camera</button>
 <div class="camwrap" id="camWrap"><video id="cam" autoplay muted playsinline aria-label="Live camera view"></video><div class="frame"></div><div class="live">Live</div></div>
 <div class="row" id="camTools" style="display:none">
@@ -91,7 +102,7 @@ footer{color:var(--mut);font-size:14px;line-height:1.6;margin-top:28px}
 <button class="btn ghost small" id="camStop" type="button">Stop camera</button>
 </div>
 <button class="btn" id="camGo" disabled>Scan live view</button>
-<p class="note">Pan slowly, frame the area inside the dashed box, hold steady, then tap Scan. Each scan uses one of your daily beta scans.</p>
+<p class="note">Pan slowly, frame the area inside the dashed box, hold steady, then tap Scan. Each scan uses one of your 3 free daily scans.</p>
 <label>Or use a photo</label>
 <p class="note" style="margin:0 0 4px">Already have the picture? Tap <b>Choose from photos</b> — that opens your photo gallery, not the camera.</p>
 <div class="row">
@@ -106,6 +117,19 @@ footer{color:var(--mut);font-size:14px;line-height:1.6;margin-top:28px}
 <p id="msg" class="note" role="status"></p>
 </div>
 <div id="results"></div>
+<div class="card" id="reviewsCard">
+<div class="kicker">Reviews</div>
+<h2 style="margin:6px 0">What business owners say</h2>
+<p class="note" id="reviewSummary">Loading reviews…</p>
+<div id="reviewList"></div>
+<label for="revStars">Your rating</label>
+<select id="revStars"><option value="5">★★★★★ — Excellent</option><option value="4">★★★★ — Good</option><option value="3">★★★ — OK</option><option value="2">★★ — Needs work</option><option value="1">★ — Poor</option></select>
+<label for="revName">Name (optional)</label><input id="revName" type="text" maxlength="40" placeholder="e.g. Sam, landscaping owner">
+<label for="revText">Your review</label><textarea id="revText" rows="3" maxlength="500" placeholder="What did Risk Scan spot for you?"></textarea>
+<button class="btn" id="revGo" type="button">Post review</button>
+<p class="note" id="revMsg" role="status"></p>
+</div>
+
 <footer>Risk Scan is a second set of eyes, not a formal safety inspection, code-compliance review, or insurance determination. It only sees one frame at a time — walk the area yourself. New episodes Tuesdays &amp; Thursdays at theriskmanagershow.com.</footer>
 </main>
 <script>
@@ -117,15 +141,14 @@ const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"
 AREAS.forEach(a => { const b = document.createElement("button"); b.textContent = a; if (a === area) b.className = "on";
   b.onclick = () => { area = a; [...$("areas").children].forEach(x => x.classList.toggle("on", x === b)); }; $("areas").append(b); });
 let stream = null, facing = "environment", torchOn = false, scanning = false;
-const ready = () => { const ok = $("consent").checked && $("invite").value.trim() && !scanning;
+const ready = () => { const ok = $("consent").checked && !scanning;
   $("go").disabled = !(ok && imageData); $("camGo").disabled = !(ok && stream);
   $("hint").textContent = scanning ? "Scanning… hold steady."
-    : !$("invite").value.trim() ? "Next: enter your invite code (Step 1)."
-    : !$("consent").checked ? "Next: tick the consent box (Step 3) — the Scan buttons stay grey until you do."
+    : !$("consent").checked ? "Next: tick the consent box (Step 2) — the Scan buttons stay grey until you do."
     : stream ? "Ready: frame the area in the dashed box, hold steady, tap “Scan live view.”"
     : imageData ? "Ready: tap “Scan uploaded photo.”"
-    : "Next: tap “Start camera” (Step 4), or upload a photo below."; };
-$("consent").onchange = ready; $("invite").oninput = ready;
+    : "Next: tap “Start camera” (Step 3), or upload a photo below."; };
+$("consent").onchange = ready;
 async function startCam() {
   if (!navigator.mediaDevices?.getUserMedia) { $("msg").innerHTML = '<span class="err">Live camera is not supported in this browser — upload a photo instead.</span>'; return; }
   stopCam();
@@ -178,7 +201,7 @@ async function runScan(data) {
   if (!data || scanning) return;
   scanning = true; ready(); $("msg").textContent = "Scanning… hold steady.";
   try { const r = await fetch(WORKER_URL + "/api/scan", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ invite: $("invite").value.trim(), area, image: data }) });
+      body: JSON.stringify({ area, image: data }) });
     const d = await r.json(); if (!r.ok) throw new Error(d.error || "Scan failed.");
     $("msg").textContent = "";
     $("results").innerHTML = `<div class="card"><div class="kicker">Risk score</div><div class="score">${d.score}<small style="font-size:20px;color:var(--mut)"> / 100 · ${esc(d.rating||"")}</small></div>
@@ -199,4 +222,41 @@ async function runScan(data) {
 $("go").onclick = () => runScan(imageData);
 $("camGo").onclick = () => runScan(grabFrame());
 ready();
+
+// --- Public app: install/download tracking + reviews (free KV counters) ---
+let installPrompt = null;
+const track = ev => fetch(WORKER_URL + "/api/track", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event: ev }) }).catch(() => {});
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; });
+addEventListener("appinstalled", () => { track("install"); $("installHelp").textContent = "Installed — look for Risk Scan on your home screen."; });
+$("installBtn").onclick = async () => {
+  if (!localStorage.getItem("riskScanDownloadCounted")) { localStorage.setItem("riskScanDownloadCounted", "1"); track("download"); }
+  if (installPrompt) { installPrompt.prompt(); const c = await installPrompt.userChoice.catch(() => null);
+    if (c && c.outcome === "accepted") $("installHelp").textContent = "Installing… look for Risk Scan on your home screen.";
+    installPrompt = null; }
+  else $("installHelp").innerHTML = "<b>To download:</b> Android/Chrome — tap the ⋮ menu, then “Install app” / “Add to Home screen.” iPhone/Safari — tap Share, then “Add to Home Screen.” Scanning works on this page either way.";
+};
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+async function loadStats() {
+  try { const d = await (await fetch(WORKER_URL + "/api/stats")).json();
+    const bits = [];
+    if (d.downloads) bits.push(d.downloads + " download" + (d.downloads === 1 ? "" : "s"));
+    if (d.reviewCount) bits.push("★ " + d.averageRating + " from " + d.reviewCount + " review" + (d.reviewCount === 1 ? "" : "s"));
+    $("appStats").textContent = bits.join(" · ");
+    $("reviewSummary").innerHTML = d.reviewCount
+      ? `<span class="stars">${"★".repeat(Math.round(d.averageRating))}</span> <b>${d.averageRating} / 5</b> from ${d.reviewCount} review${d.reviewCount === 1 ? "" : "s"}`
+      : "No reviews yet — be the first to tell other owners what it spotted.";
+    $("reviewList").innerHTML = (d.reviews || []).map(r =>
+      `<div class="review"><span class="stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</span><p>${esc(r.text)}</p><p class="note">— ${esc(r.name)} · ${esc(r.at)}</p></div>`).join("");
+  } catch { $("reviewSummary").textContent = "Reviews are unavailable right now."; }
+}
+$("revGo").onclick = async () => {
+  $("revGo").disabled = true; $("revMsg").textContent = "Posting…";
+  try { const r = await fetch(WORKER_URL + "/api/review", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ stars: Number($("revStars").value), name: $("revName").value, text: $("revText").value }) });
+    const d = await r.json(); if (!r.ok) throw new Error(d.error || "Could not post.");
+    $("revText").value = ""; $("revMsg").textContent = "Thank you — your review is live below."; loadStats();
+  } catch (e) { $("revMsg").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+  $("revGo").disabled = false;
+};
+loadStats();
 </script></body></html>
