@@ -98,6 +98,17 @@ footer{color:var(--mut);font-size:14px;line-height:1.6;margin-top:28px}
 <p id="msg" class="note" role="status"></p>
 </div>
 <div id="results"></div>
+<div class="card" id="reportCard">
+<div class="kicker">Help us improve</div>
+<h2 style="margin:6px 0">Did it get something wrong?</h2>
+<p class="note">Tell us if Fleet Scan missed something or flagged something that was fine. Your photo is <b>not</b> sent or stored with this report — just your note.</p>
+<label for="repCat">What went wrong?</label>
+<select id="repCat"><option value="missed">It missed a hazard / defect</option><option value="false-alarm">False alarm — that was actually fine</option><option value="other">Something else</option></select>
+<label for="repNote">What happened?</label>
+<textarea id="repNote" rows="3" maxlength="500" placeholder="e.g. It flagged the secured straps as unsecured / it missed the blocked exit on the left"></textarea>
+<button class="btn" id="repGo" type="button">Report incorrect result</button>
+<p class="note" id="repMsg" role="status"></p>
+</div>
 <div class="card">
 <div class="kicker">More free tools</div>
 <p class="note" style="margin:8px 0 0">Scanning a shop, trailer, warehouse or job site instead? Use <a href="scan.html"><b>Risk Scan</b></a>. Semis and tractor-trailers: a separate scan is coming later — Fleet Pre-Trip Scan covers small vehicles (vans, taxis, ambulances, pickups) only.</p>
@@ -196,4 +207,13 @@ async function runScan(data) {
 $("go").onclick = () => runScan(imageData);
 $("camGo").onclick = () => runScan(grabFrame());
 ready();
+$("repGo").onclick = async () => {
+  $("repGo").disabled = true; $("repMsg").textContent = "Sending…";
+  try { const r = await fetch(WORKER_URL + "/api/report", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ app: "fleet", category: $("repCat").value, note: $("repNote").value }) });
+    const d = await r.json(); if (!r.ok) throw new Error(d.error || "Could not send.");
+    $("repNote").value = ""; $("repMsg").textContent = "Thank you — report received. It helps us tune the scan.";
+  } catch (e) { $("repMsg").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+  $("repGo").disabled = false;
+};
 </script></body></html>
