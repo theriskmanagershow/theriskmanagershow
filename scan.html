@@ -31,6 +31,8 @@ footer{color:var(--mut);font-size:14px;line-height:1.6;margin-top:28px}
 .steps{margin:0;padding-left:22px;line-height:1.65}.steps li{margin:6px 0}.steps b{color:var(--navy)}
 .tip{background:#fbf7ec;border:1px solid var(--line);padding:12px 14px;margin-top:14px;line-height:1.55}
 #hint{font:700 14px Arial;color:var(--navy);margin-top:14px}
+.scoreguide{line-height:1.6}.scoreguide p{margin:10px 0}.scoreguide ul{margin:8px 0;padding-left:22px}.scoreguide li{margin:7px 0}
+.ranges{width:100%;border-collapse:collapse;margin:14px 0;font-size:16px}.ranges th,.ranges td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}.ranges th{font:700 12px Arial;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:#fbf7ec}.ranges td:first-child{font-weight:700;white-space:nowrap}
 </style></head><body>
 <header>The Risk Manager Show<small>Risk Scan · Invite-only beta</small></header>
 <main>
@@ -50,6 +52,29 @@ footer{color:var(--mut);font-size:14px;line-height:1.6;margin-top:28px}
 </ol>
 <div class="tip"><b>Already have a photo?</b> Use “Choose from photos” below — that opens your gallery. “Take a photo” opens the camera. Then tick the consent box and tap “Scan uploaded photo.”<br>
 <b>Please don't scan</b> people, documents, license plates, or anything confidential.</div>
+</div>
+<div class="card scoreguide">
+<div class="kicker">How the score works</div>
+<p><b>Higher means more risk in this one view.</b> The score runs from 0 to 100. It is not a grade for your whole business, and a low score is not a clean bill of health.</p>
+<table class="ranges">
+<tr><th>Score</th><th>What it means</th></tr>
+<tr><td>0–9 · Low</td><td>No clear hazard, or only a minor one, was spotted in this view. Keep walking the area yourself.</td></tr>
+<tr><td>10–24 · Moderate</td><td>Something should be fixed, but it does not look like the most urgent kind of problem.</td></tr>
+<tr><td>25–44 · Elevated</td><td>A serious hazard, or several smaller ones together. Put the fixes on the list and deal with them soon.</td></tr>
+<tr><td>45–69 · High</td><td>A major hazard was spotted. Fix it promptly, starting with the first item listed.</td></tr>
+<tr><td>70–100 · Severe</td><td>Several major hazards, or an especially dangerous combination. Deal with it now and keep people clear of the danger until it is made safe.</td></tr>
+</table>
+<p><b>Each hazard also gets a severity:</b></p>
+<ul>
+<li><b>Low</b> — worth fixing when you can.</li>
+<li><b>Medium</b> — fix it soon; it could hurt someone or cause a claim.</li>
+<li><b>High</b> — fix it promptly; the possible injury or damage is serious.</li>
+<li><b>Severe</b> — fix it now; someone could be badly hurt, trapped, or worse. A blocked exit is one example.</li>
+</ul>
+<p>The worst hazard counts the most. Extra hazards still raise the score, but each added one counts a little less than the one before it — so one severe problem matters more than a long list of small ones.</p>
+<p><b>“Already done right”</b> lists good things the scan could see, such as equipment secured or tools put away. Positives do <b>not</b> subtract points or cancel out a hazard. They are there so you keep doing what is working.</p>
+<p><b>“Verify” or “check” items are reminders, not scored hazards by themselves.</b> For example, a fix may say to verify a label, containment, cabinet, ventilation, or eyewash because the photo could not prove it one way or the other. That reminder alone adds no points. If your check finds a real problem, fix it — a later scan can only score what it can see.</p>
+<div class="tip"><b>What one photo cannot do:</b> Risk Scan sees one angle, in one frame, at one moment. It cannot see behind, inside, or underneath things; read every small label; or smell, test, measure, or tell whether equipment actually works. Dark, blurry, or glaring photos can hide hazards, and the scan can miss or misread something. Scan other angles, walk the area yourself, and treat this as a second set of eyes — not a safety inspection, code-compliance review, or insurance decision.</div>
 </div>
 <div class="card">
 <label for="invite">Step 1 · Invite code</label><input id="invite" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Your beta invite code">
