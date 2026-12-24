@@ -43,7 +43,7 @@ footer{color:var(--mut);font-size:14px;line-height:1.6;margin-top:28px}
 <div class="kicker">How to use it — about 30 seconds</div>
 <ol class="steps">
 <li><b>Enter your invite code</b> below (from James's text).</li>
-<li><b>Pick the area</b> you're scanning — warehouse, kitchen, garage, and so on.</li>
+<li><b>Pick the area</b> you're scanning — warehouse, kitchen, trailer, and so on.</li>
 <li><b>Tick the consent box.</b> The Scan buttons stay grey until you do.</li>
 <li><b>Tap “Start camera”</b> and tap <b>Allow</b> when your phone asks. No photo is taken or saved.</li>
 <li><b>Point the camera at the area.</b> Step back so the whole area fits inside the dashed box. Good light helps.</li>
@@ -111,7 +111,7 @@ footer{color:var(--mut);font-size:14px;line-height:1.6;margin-top:28px}
 <script>
 // Set after the Worker is deployed, e.g. "https://risk-scan.<account>.workers.dev"
 const WORKER_URL = "https://risk-scan.theriskmanagershow.workers.dev";
-const AREAS = ["warehouse","construction","manufacturing","restaurant","kitchen","retail","office","medical","hotel","auto shop","workshop","garage","parking","vehicle/loading","job site","exterior","living area","other"];
+const AREAS = ["warehouse","construction","manufacturing","restaurant","kitchen","retail","office","medical","hotel","auto shop","workshop","garage","parking","vehicle/loading","trailer","job site","exterior","living area","other"];
 let area = "warehouse", imageData = "";
 const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 AREAS.forEach(a => { const b = document.createElement("button"); b.textContent = a; if (a === area) b.className = "on";
