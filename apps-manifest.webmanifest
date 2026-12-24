@@ -1,0 +1,26 @@
+{
+ "name": "Free Apps \u2014 The Risk Manager Show",
+ "short_name": "TRM Apps",
+ "description": "Free photo-scan apps from The Risk Manager Show: Risk Scan and Fleet Scan for small vehicles.",
+ "id": "apps.html",
+ "start_url": "apps.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f6f4ef",
+ "theme_color": "#0b1f3a",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "apps-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "apps-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

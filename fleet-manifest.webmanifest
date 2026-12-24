@@ -1,0 +1,26 @@
+{
+ "name": "Fleet Scan \u2014 The Risk Manager Show",
+ "short_name": "Fleet Scan",
+ "description": "Free pre-trip photo check for small fleet vehicles \u2014 vans, taxis, ambulances and pickups. Not semis. Pass, fix, or do not roll.",
+ "id": "fleet.html",
+ "start_url": "fleet.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f6f4ef",
+ "theme_color": "#0b1f3a",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "fleet-scan-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "fleet-scan-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

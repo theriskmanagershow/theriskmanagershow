@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fleet Pre-Trip Scan — Free Vehicle Check | The Risk Manager Show</title>
 <meta name="description" content="Free Fleet Pre-Trip Scan: point your camera at a van, taxi, ambulance or pickup before it rolls. Spot bald tires, broken lights, leaks and unsecured loads — pass, fix, or do not roll. No code needed.">
-<meta name="theme-color" content="#0b1f3a">
-<link rel="icon" type="image/png" sizes="192x192" href="risk-scan-icon-192.png">
-<link rel="apple-touch-icon" href="risk-scan-icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fleet Scan">
+<link rel="manifest" href="fleet-manifest.webmanifest"><meta name="theme-color" content="#0b1f3a">
+<link rel="icon" type="image/png" sizes="192x192" href="fleet-scan-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="fleet-scan-icon-180.png"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fleet Scan">
 <style>
 :root{--navy:#0b1f3a;--red:#c8102e;--paper:#f6f4ef;--ink:#17202b;--mut:#5b6673;--line:#ddd6c9}
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:var(--paper);color:var(--ink)}
@@ -44,6 +44,14 @@ footer{color:var(--mut);font-size:14px;line-height:1.6;margin-top:28px}
 <div class="kicker">Before it rolls</div>
 <h1>Scan the vehicle.<br><em>Pass, fix — or do not roll.</em></h1>
 <p class="note">Point your camera at a <b>van, taxi, ambulance or pickup</b> before it rolls — <b>no photo is taken or saved</b>. One frame is sent for analysis only when you tap Scan. Or upload a photo instead. Fleet Pre-Trip Scan spots bald tires, broken lights and mirrors, cracked glass, leaks and unsecured loads, and gives a plain verdict. <b>Small vehicles only</b> — semis and tractor-trailers get their own scan later. Free limit: 3 scans a day per connection, shared with Risk Scan.</p>
+<div class="card appbox">
+<img src="fleet-scan-icon-512.png" alt="Fleet Scan app icon">
+<div class="grow"><div class="kicker">Free app · Small vehicles · No code needed</div>
+<h2 style="margin:6px 0">Download Fleet Scan</h2>
+<p class="note" style="margin:0">Add it to your phone's home screen and check a van, taxi, ambulance or pickup before it rolls. <b>Not for semis</b> — Semi Scan is separate, coming next. <b>Scanning works right on this page too</b> — downloading is optional. Free limit: 3 scans a day per connection, shared with Risk Scan.</p>
+<button class="btn" id="installBtn" type="button">⬇ Download the app</button>
+<p class="note" id="installHelp" style="margin:10px 0 0"><b>iPhone:</b> open this page in <b>Safari</b>, tap the <b>Share</b> button (square with an arrow pointing up), scroll down, tap <b>“Add to Home Screen,”</b> then tap <b>Add</b>. Fleet Scan gets its own icon and opens like an app — no App Store, no charge. If you opened this inside Facebook or Instagram, open it in Safari first.<br><b>Android/Chrome:</b> tap Download above and confirm Install.</p>
+</div></div>
 <div class="card">
 <div class="kicker">How to use it — about 30 seconds</div>
 <ol class="steps">
@@ -216,4 +224,17 @@ $("repGo").onclick = async () => {
   } catch (e) { $("repMsg").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
   $("repGo").disabled = false;
 };
-</script></body></html>
+</script><script>
+// Fleet Scan install (iPhone uses Share > Add to Home Screen; Android may offer a prompt)
+let fleetInstallPrompt=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();fleetInstallPrompt=e;});
+addEventListener("appinstalled",()=>{document.getElementById("installHelp").textContent="Installed — look for Fleet Scan on your home screen.";});
+document.getElementById("installBtn").onclick=async()=>{
+  if(fleetInstallPrompt){fleetInstallPrompt.prompt();const c=await fleetInstallPrompt.userChoice.catch(()=>null);
+    if(c&&c.outcome==="accepted")document.getElementById("installHelp").textContent="Installing… look for Fleet Scan on your home screen.";
+    fleetInstallPrompt=null;}
+  else document.getElementById("installHelp").innerHTML="<b>iPhone:</b> in <b>Safari</b>, tap <b>Share</b> (square with an arrow pointing up), scroll down, tap <b>“Add to Home Screen,”</b> then <b>Add</b>. <b>Android/Chrome:</b> tap the ⋮ menu, then “Install app” / “Add to Home screen.” Scanning works on this page either way.";
+};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body></html>
