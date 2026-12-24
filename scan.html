@@ -48,7 +48,7 @@ footer{color:var(--mut);font-size:14px;line-height:1.6;margin-top:28px}
 <li><b>Hold steady and tap “Scan live view.”</b> Wait a few seconds — your score and hazard list appear below.</li>
 <li><b>Scan another angle</b> if you like: just pan the camera and tap Scan again. Each tap uses one of your 3 beta scans for the day.</li>
 </ol>
-<div class="tip"><b>No camera?</b> Use “Or upload a photo” instead: choose a photo, tick the consent box, then tap “Scan uploaded photo.”<br>
+<div class="tip"><b>Already have a photo?</b> Use “Choose from photos” below — that opens your gallery. “Take a photo” opens the camera. Then tick the consent box and tap “Scan uploaded photo.”<br>
 <b>Please don't scan</b> people, documents, license plates, or anything confidential.</div>
 </div>
 <div class="card">
@@ -67,8 +67,14 @@ footer{color:var(--mut);font-size:14px;line-height:1.6;margin-top:28px}
 </div>
 <button class="btn" id="camGo" disabled>Scan live view</button>
 <p class="note">Pan slowly, frame the area inside the dashed box, hold steady, then tap Scan. Each scan uses one of your daily beta scans.</p>
-<label for="photo">Or upload a photo</label>
-<input id="photo" type="file" accept="image/*" capture="environment">
+<label>Or use a photo</label>
+<p class="note" style="margin:0 0 4px">Already have the picture? Tap <b>Choose from photos</b> — that opens your photo gallery, not the camera.</p>
+<div class="row">
+<label class="btn ghost small" for="photo" style="text-align:center;text-transform:none;letter-spacing:0;margin-top:20px">Choose from photos</label>
+<label class="btn ghost small" for="photoCam" style="text-align:center;text-transform:none;letter-spacing:0;margin-top:20px">Take a photo</label>
+</div>
+<input id="photo" type="file" accept="image/*" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<input id="photoCam" type="file" accept="image/*" capture="environment" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <img id="preview" alt="Your photo, shrunk before sending">
 <button class="btn" id="go" disabled>Scan uploaded photo</button>
 <p id="hint" role="status"></p>
@@ -136,12 +142,13 @@ function grabFrame() {   // in-memory only: never shown as a photo, never saved 
   c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
   return c.toDataURL("image/jpeg", 0.85);
 }
-$("photo").onchange = () => { const f = $("photo").files[0]; if (!f) return;
+const onPhoto = e => { const f = e.target.files[0]; if (!f) return;
   const img = new Image(); img.onload = () => { const s = Math.min(1, 1280 / Math.max(img.width, img.height));
     const c = document.createElement("canvas"); c.width = img.width * s; c.height = img.height * s;
     c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);       // re-encode strips EXIF/location
     imageData = c.toDataURL("image/jpeg", 0.85); $("preview").src = imageData; $("preview").style.display = "block"; ready(); };
   img.src = URL.createObjectURL(f); };
+$("photo").onchange = onPhoto; $("photoCam").onchange = onPhoto;
 async function runScan(data) {
   if (!data || scanning) return;
   scanning = true; ready(); $("msg").textContent = "Scanning… hold steady.";
