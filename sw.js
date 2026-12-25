@@ -1,7 +1,7 @@
 // TRM apps service worker: cache app shells only. Scan/API calls always go to network; photos are never cached.
-const CACHE = "trm-apps-v5-watch-splash";
+const CACHE = "trm-apps-v6-watch-splash";
 const SHELL = ["scan.html", "fleet.html", "semi.html", "apps.html",
-  "manifest.webmanifest", "fleet-manifest.webmanifest", "semi-manifest.webmanifest", "apps-manifest.webmanifest", "trm-manifest.webmanifest", "watch-favicon-v3.png", "watch-icon-180.png", "watch-icon-192.png", "watch-icon-512.png", "watch-icon-maskable-512.png", "loading-watch.webp",
+  "manifest.webmanifest", "fleet-manifest.webmanifest", "semi-manifest.webmanifest", "apps-manifest.webmanifest", "trm-manifest.webmanifest", "watch-favicon-v6.png", "watch-icon-v6-180.png", "watch-icon-v6-192.png", "watch-icon-v6-512.png", "watch-icon-v6-maskable-512.png", "loading-watch.webp",
   ];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
