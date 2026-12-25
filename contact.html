@@ -3,7 +3,7 @@
 <title>Subscribe & Suggest a Topic | The Risk Manager Show</title>
 <meta name="description" content="Subscribe to The Risk Manager Show on YouTube, Spotify, Apple Podcasts, or the free email list. Suggest a topic for James to cover.">
 <link rel="canonical" href="https://theriskmanagershow.com/contact.html">
-<link rel="icon" type="image/png" sizes="64x64" href="loading-watch-favicon.png"><link rel="preload" as="image" href="loading-watch.webp">
+<link rel="icon" type="image/png" sizes="64x64" href="watch-favicon-v3.png"><link rel="preload" as="image" href="loading-watch.webp">
 <meta property="og:type" content="website"><meta property="og:site_name" content="The Risk Manager Show">
 <meta property="og:title" content="Subscribe & Suggest a Topic | The Risk Manager Show"><meta property="og:description" content="Subscribe to The Risk Manager Show on YouTube, Spotify, Apple Podcasts, or the free email list. Suggest a topic for James to cover.">
 <meta property="og:url" content="https://theriskmanagershow.com/contact.html">
@@ -76,26 +76,29 @@ h2,.host h3{overflow-wrap:normal}
 @media(max-width:640px){h2{font-size:30px}.host h3{font-size:21px;white-space:nowrap}}
 
 .pagehero{background:var(--navy);color:#fff}.pagehero-in{max-width:1180px;margin:auto;padding:52px 20px}.pagehero h1{font-size:clamp(36px,5vw,58px);margin:10px 0}.pagehero p{color:#dbe6f4;font-size:19px;line-height:1.55;max-width:760px}
-</style></head><body>
+</style><link rel="manifest" href="trm-manifest.webmanifest"><meta name="theme-color" content="#0b1f3a"><link rel="apple-touch-icon" sizes="180x180" href="watch-icon-180.png"></head><body>
 <header><div class="nav">
 <a class="brand" href="index.html"><img src="badge.png" alt="The Risk Manager Show badge"><span>The Risk Manager Show<small>Insurance · Risk · No fluff</small></span><span class="vetpill">★ Veteran-Owned</span></a>
 <nav class="links" id="tabs"><a href="index.html">Homepage</a><a href="videos.html">Videos</a><a href="scan.html">Risk Scan app</a><a href="resources.html">Free resources</a><a href="about.html">About</a><a href="contact.html" style="color:#ffb3bc">Subscribe / Contact</a></nav>
 </div></header>
 <div class="pagehero"><div class="pagehero-in"><div class="kicker">Subscribe / Contact</div><h1>Never miss an episode.</h1><p>Subscribe where you already watch and listen — or suggest the next topic.</p></div></div><section ><div class="sec-head"><div><div class="kicker" style="color:var(--red)">Subscribe / Contact</div><h2>Never miss an episode.</h2></div><p>New episodes Tuesday and Thursday. Subscribe where you already watch and listen.</p></div>
 <div class="grid">
+<article class="card red" id="suggest" style="grid-column:1/-1"><small>Suggest a topic</small><h3>What should James cover next?</h3>
+<p id="topicThanks" hidden style="background:#e8f5e9;border:1px solid #2e7d32;color:#1b5e20;padding:12px;font-weight:700">Thanks &mdash; your topic went straight to James.</p>
+<p>Tell James the subject. If it can cost a business owner money, it belongs on the show. No email app needed.</p>
+<form id="topicForm" action="https://formsubmit.co/james@theriskmanagershow.com" method="POST" style="display:grid;gap:12px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<input required name="name" aria-label="Your name" autocomplete="name" placeholder="Your name *" style="padding:12px;border:1px solid var(--line);font:15px Arial;width:100%;box-sizing:border-box">
+<input name="contact" aria-label="Your email or phone (optional)" autocomplete="email" placeholder="Your email or phone (optional)" style="padding:12px;border:1px solid var(--line);font:15px Arial;width:100%;box-sizing:border-box"></div>
+<textarea required name="topic" aria-label="Topic you want covered" rows="3" placeholder="Topic you want covered *" style="padding:12px;border:1px solid var(--line);font:15px Arial;width:100%;box-sizing:border-box"></textarea>
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<button class="btn" type="submit" style="border:none;cursor:pointer;justify-self:start">Send to James &rarr;</button>
+<small style="text-transform:none;letter-spacing:0">Goes straight to James &mdash; no email app needed.</small><input type="hidden" name="_subject" value="Risk Manager topic suggestion"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://theriskmanagershow.com/contact.html?sent=1"></form>
+<script>if(new URLSearchParams(location.search).get('sent')==='1'){var t=document.getElementById('topicThanks');if(t)t.hidden=false;}</script></article>
 <article class="card red"><small>Watch</small><h3>YouTube</h3><p>Every episode, Shorts, and playlists by topic.</p><div class="acts"><a href="https://www.youtube.com/@theriskmanagershow?sub_confirmation=1">Subscribe →</a></div></article>
 <article class="card"><small>Read</small><h3>Free email list</h3><p>New episodes and checklists in your inbox. No fluff.</p><div class="acts"><a href="https://theriskmanagershow.beehiiv.com">Join free →</a></div></article>
 <article class="card gold"><small>Listen</small><h3>Podcast</h3><p>Audio versions on Spotify and Apple Podcasts.</p><div class="acts"><a href="https://open.spotify.com/show/0EpA43F4uP1bIGINK4luwL">Spotify</a><a href="https://podcasts.apple.com/us/podcast/the-risk-manager-show/id6848302526">Apple</a></div></article>
-<article class="card red" style="grid-column:1/-1"><small>Suggest a topic</small><h3>What should James cover next?</h3>
-<p>Tell us the subject. If it can cost a business owner money, it belongs on the show.</p>
-<form id="topicForm" action="https://formsubmit.co/james@theriskmanagershow.com" method="POST" style="display:grid;gap:12px">
-<input required name="topic" placeholder="Topic you want covered *" style="padding:12px;border:1px solid var(--line);font:15px Arial">
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-<select name="industry" style="padding:12px;border:1px solid var(--line);font:15px Arial;background:#fff"><option>Industry (optional)</option><option>Construction</option><option>Manufacturing</option><option>Transportation</option><option>Warehouses</option><option>Restaurants</option><option>Hospitality</option><option>Medical</option><option>Dental</option><option>Other</option></select>
-<input name="email" type="email" placeholder="Your email (optional)" style="padding:12px;border:1px solid var(--line);font:15px Arial"></div>
-<textarea name="details" rows="3" placeholder="Anything else James should know? (optional)" style="padding:12px;border:1px solid var(--line);font:15px Arial"></textarea>
-<button class="btn" type="submit" style="border:none;cursor:pointer;justify-self:start">Send suggestion →</button>
-<small style="text-transform:none;letter-spacing:0">Goes straight to james@theriskmanagershow.com</small><input type="hidden" name="_subject" value="Risk Manager topic suggestion"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://theriskmanagershow.com/contact.html?sent=1"></form></article><article class="card" ><small>Topic idea?</small><h3>Ask James</h3><p>Got a topic you want covered? Send it in.</p><div class="acts"><a href="mailto:james@theriskmanagershow.com">james@theriskmanagershow.com</a></div></article>
+
 </div></section>
 <div class="band"><div class="band-in">
 <div><h2>Get every resource in your inbox.</h2><p>Join the free email list — new episodes, new checklists, and the occasional warning before renewal season. No fluff, no spam.</p></div>
@@ -104,7 +107,7 @@ h2,.host h3{overflow-wrap:normal}
 
 
 <footer id="contact"><div class="foot">
-<div><img src="badge.png" alt="The Risk Manager Show badge" style="width:84px;height:auto;margin-bottom:10px"><h4>The Risk Manager Show</h4><p>Got a topic you want covered?<br><a href="mailto:james@theriskmanagershow.com" style="display:inline;color:#fff;font-weight:700">james@theriskmanagershow.com</a></p></div>
+<div><img src="badge.png" alt="The Risk Manager Show badge" style="width:84px;height:auto;margin-bottom:10px"><h4>The Risk Manager Show</h4><p>Got a topic you want covered?<br><a href="contact.html#suggest" style="display:inline;color:#fff;font-weight:700">Send it straight to James &rarr;</a></p></div>
 <div style="grid-column:1/-1"><h4>Watch · Listen · Follow</h4><div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
 <a href="https://www.youtube.com/@theriskmanagershow" aria-label="YouTube" title="YouTube"><img src="icons/youtube.svg" alt="YouTube" width="30" height="30"></a>
 <a href="https://open.spotify.com/show/0EpA43F4uP1bIGINK4luwL" aria-label="Spotify" title="Spotify"><img src="icons/spotify.svg" alt="Spotify" width="28" height="28"></a>
