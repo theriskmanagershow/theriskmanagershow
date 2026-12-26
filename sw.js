@@ -1,7 +1,7 @@
 // TRM apps service worker: cache app shells only. Scan/API calls always go to network; photos are never cached.
-const CACHE = "trm-apps-v6-watch-splash";
-const SHELL = ["scan.html", "fleet.html", "semi.html", "apps.html",
-  "manifest.webmanifest", "fleet-manifest.webmanifest", "semi-manifest.webmanifest", "apps-manifest.webmanifest", "trm-manifest.webmanifest", "watch-favicon-v6.png", "watch-icon-v6-180.png", "watch-icon-v6-192.png", "watch-icon-v6-512.png", "watch-icon-v6-maskable-512.png", "loading-watch.webp",
+const CACHE = "trm-apps-v7-kitchen";
+const SHELL = ["scan.html", "fleet.html", "semi.html", "kitchen.html", "apps.html",
+  "manifest.webmanifest", "fleet-manifest.webmanifest", "semi-manifest.webmanifest", "kitchen-manifest.webmanifest", "apps-manifest.webmanifest", "trm-manifest.webmanifest", "watch-favicon-v6.png", "watch-icon-v6-180.png", "watch-icon-v6-192.png", "watch-icon-v6-512.png", "watch-icon-v6-maskable-512.png", "loading-watch.webp",
   ];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -12,5 +12,6 @@ self.addEventListener("fetch", e => {
     .catch(() => caches.match(e.request).then(r => r || caches.match(
       u.pathname.endsWith("fleet.html") ? "fleet.html" :
       u.pathname.endsWith("semi.html") ? "semi.html" :
+      u.pathname.endsWith("kitchen.html") ? "kitchen.html" :
       u.pathname.endsWith("apps.html") ? "apps.html" : "scan.html"))));
 });
