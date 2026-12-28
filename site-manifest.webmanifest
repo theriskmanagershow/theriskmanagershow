@@ -1,0 +1,26 @@
+{
+ "name": "Site Scan \u2014 The Risk Manager Show",
+ "short_name": "Site Scan",
+ "description": "Free Site Scan: point your camera at a construction site, scaffold, roof or excavation. Spot fall, trench, electrical and crane-load hazards \u2014 pass, fix, or stop work. No code needed.",
+ "id": "site.html",
+ "start_url": "site.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0b1f3a",
+ "theme_color": "#0b1f3a",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "watch-icon-v6-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "watch-icon-v6-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
