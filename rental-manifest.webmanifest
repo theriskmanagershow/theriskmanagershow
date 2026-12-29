@@ -1,0 +1,26 @@
+{
+ "name": "Rental Scan \u2014 The Risk Manager Show",
+ "short_name": "Rental Scan",
+ "description": "Free Rental Scan: point your camera at an apartment, house or common area. Spot blocked exits, exposed wiring, leaks and mold, broken rails and stairs \u2014 pass, fix, or do not occupy.",
+ "id": "rental.html",
+ "start_url": "rental.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0b1f3a",
+ "theme_color": "#0b1f3a",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "watch-icon-v6-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "watch-icon-v6-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
