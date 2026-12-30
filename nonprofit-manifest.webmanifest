@@ -1,0 +1,26 @@
+{
+ "name": "Nonprofit/Houses of Worship Scan \u2014 The Risk Manager Show",
+ "short_name": "Nonprofit/Houses of Worship Scan",
+ "description": "Free Nonprofit/Houses of Worship Scan: for churches, temples, mosques, synagogues and houses of worship — point your camera at a sanctuary, hall, classroom or parking area. Spot blocked exits and aisles, candles near drapes, trip cords, damaged playground equipment \u2014 pass, fix, or do not gather.",
+ "id": "nonprofit.html",
+ "start_url": "nonprofit.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0b1f3a",
+ "theme_color": "#0b1f3a",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "watch-icon-v6-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "watch-icon-v6-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
