@@ -1,0 +1,26 @@
+{
+ "name": "Retail Scan \u2014 The Risk Manager Show",
+ "short_name": "Retail Scan",
+ "description": "Free Retail Scan: point your camera at a store floor, stockroom or checkout. Spot blocked exits and aisles, unstable displays, spills, blocked panels and extinguishers \u2014 pass, fix, or do not open.",
+ "id": "retail.html",
+ "start_url": "retail.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0b1f3a",
+ "theme_color": "#0b1f3a",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "watch-icon-v6-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "watch-icon-v6-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
