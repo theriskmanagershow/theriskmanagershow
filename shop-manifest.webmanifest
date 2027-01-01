@@ -1,0 +1,26 @@
+{
+ "name": "Shop Scan \u2014 The Risk Manager Show",
+ "short_name": "Shop Scan",
+ "description": "Free Shop Scan: point your camera at a service bay, lift area or tire shop. Spot lifted-vehicle crush danger, fuel and oil spills, blocked extinguishers, unchained cylinders \u2014 pass, fix, or stop.",
+ "id": "shop.html",
+ "start_url": "shop.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0b1f3a",
+ "theme_color": "#0b1f3a",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "watch-icon-v6-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "watch-icon-v6-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
