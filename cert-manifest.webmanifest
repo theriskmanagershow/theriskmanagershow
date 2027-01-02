@@ -1,0 +1,26 @@
+{
+ "name": "Cert Scan \u2014 The Risk Manager Show",
+ "short_name": "Cert Scan",
+ "description": "Free Cert Scan: photograph a certificate of insurance. It reads dates, limits, additional insured, waiver and primary wording, and flags expired, blank or mismatched items \u2014 pass, fix, or do not rely.",
+ "id": "cert.html",
+ "start_url": "cert.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0b1f3a",
+ "theme_color": "#0b1f3a",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "watch-icon-v6-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "watch-icon-v6-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
